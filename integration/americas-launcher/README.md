@@ -7,7 +7,7 @@ It targets **Community CNF-Larp only**, reads the latest release of
 
 The installer verifies the three payload checksums, backs up changed mod files
 and runner saves, preserves existing presets/shared ViceHook dependencies,
-and disables older development plugins. It never installs the apartment mod.
+and disables older development plugins.
 
 Base: `isaac-btw/AmericasLauncher` commit
 `ee51ca537dacfb8407347938adda1255c74ccbb5`.

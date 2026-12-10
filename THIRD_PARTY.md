@@ -12,5 +12,4 @@
   ViceHook dependency; Home Sweet Home does not install a MinHook detour itself.
   [License](licenses/MinHook-LICENSE.txt).
 
-Game files, executable images, save files, shader caches and the experimental
-apartment bootstrap payload are not included in this repository or release.
+Game files, executable images, save files, shader caches are not included in this repository or release.
