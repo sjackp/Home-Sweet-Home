@@ -1,0 +1,13 @@
+/build/
+/dist/
+/.tools/
+*.log
+*.bak
+*.command
+installed*.json
+last-*.json
+*.pdb
+*.obj
+*.o
+zig-cache/
+.zig-cache/
