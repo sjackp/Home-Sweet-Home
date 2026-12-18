@@ -1,5 +1,7 @@
 # Home Sweet Home
 
+[**Download**](https://github.com/sjackp/Home-Sweet-Home/releases/latest) · [Discord](https://discord.gg/H2VmPuv2kh) · [Fluxer](https://fluxer.gg/Z0qk4uIE)
+
 Version 0.2.0 · [Changelog](CHANGELOG.md)
 
 Restore the Key Lento house, inside and out, so you can use it again after it
