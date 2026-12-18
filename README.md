@@ -28,6 +28,8 @@ Back up your save before using the mod.
 ## Controls
 
 - **Ctrl+Shift+F8:** toggle restoration while near the house.
+- **Ctrl+Shift+F7:** research. Writes the sleep scenes of the bed you stand next to
+  to `HomeSweetHome-beds.txt` beside the mod.
 - **Ctrl+Shift+F11:** turn it off for the rest of the session and restore the previous house state where possible.
 
 No hotkeys are needed for normal use. To use your own house appearance, see
@@ -46,7 +48,12 @@ Edit `HomeSweetHome.ini` with the game closed.
 
 ## Known issues
 
-- Lucia has no bed prompt. The game only has Jason's sleep scene for this house.
+- Lucia's bed is experimental. The game only has Jason's sleep interaction for this
+  house, so while you play Lucia the bed takes her own interaction from a shared bed
+  elsewhere (`[LuciaBed]` in `HomeSweetHome.ini`). She can use it, but after switching
+  from Lucia to Jason at the house, Jason can't use the bed. Loading a save as
+  Jason should give it back, but that is untested. Set `Scene=0` to leave the bed
+  as Jason's only.
 - A save made at the house loads you in on the street nearby, not inside.
 - Immersive mode can impose Chapter 1 switching and companion behavior, including
   Lucia's scripted taxi arrival. The existing **Head Out** guard still hides the

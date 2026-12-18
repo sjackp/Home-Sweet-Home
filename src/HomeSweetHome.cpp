@@ -12,6 +12,8 @@
 #include "lockup_door.h"
 #include "partner_routine.h"
 #include "head_out.h"
+#include "bed_survey.h"
+#include <cstdlib>
 
 namespace {
 constexpr unsigned kBuild = 1794606036;
@@ -44,6 +46,7 @@ house::OwnerBackend ownerBackend;
 house::OwnerPreview ownerPreview;
 bool ownerBackendReady = false;
 house::SharedAccess sharedAccess;
+house::BedSurvey bedSurvey;
 house::AutoStart automaticStart;
 house::ParkedVehicle parkedVehicle;
 house::PartnerRoutine partnerRoutine;
@@ -327,14 +330,38 @@ void enableAutomatically() {
     describeOwners("Key Lento automatic", ownerBackend);
 }
 void updateSharedAccess(bool atHouse) {
-    static std::uint32_t logged = 0;
-    if (enabled && sharedAccess.search(GetTickCount64())) logLine("HomeSweetHome: stash record found.");
-    if (!atHouse) { sharedAccess.restore(); logged = 0; return; }
-    std::uint32_t who = activeCharacter();
-    if (sharedAccess.apply(who) && who != logged) {
-        logLine(who == house::SharedAccess::Lucia ? "HomeSweetHome: shared stash ready for Lucia." : "HomeSweetHome: shared stash ready for Jason.");
-        logged = who;
+    static std::uint32_t logged = 0; static bool dressed = false;
+    if (enabled && sharedAccess.search(GetTickCount64()))
+    {
+        char line[160]; std::snprintf(line, sizeof(line), "HomeSweetHome: stash record found; bed record %s.", sharedAccess.bedReady() ? "found" : "not found");
+        logLine(line);
     }
+    if (!atHouse) sharedAccess.restore();
+    else {
+        std::uint32_t who = activeCharacter();
+        if (sharedAccess.apply(who) && who != logged) {
+            logLine(who == house::SharedAccess::Lucia ? "HomeSweetHome: shared stash ready for Lucia." : "HomeSweetHome: shared stash ready for Jason.");
+            logged = who;
+        }
+    }
+    if (!atHouse) logged = 0;
+    if (sharedAccess.luciaBed() != dressed) {
+        dressed = sharedAccess.luciaBed();
+        logLine(dressed ? "HomeSweetHome: the bed has Lucia's sleep interaction." : "HomeSweetHome: the bed has Jason's sleep interaction.");
+    }
+}
+// Research: writes the sleep scenes anchored near the player to HomeSweetHome-beds.txt.
+void surveyBeds(Ped player) {
+    Vector3 p = ENTITY::GET_ENTITY_COORDS(player, FALSE);
+    std::uint32_t who = activeCharacter();
+    showNotification("Looking for beds near you. This takes a few seconds.");
+    unsigned n = bedSurvey.run(0x100000000ull, 0x200000000ull, p.x, p.y, p.z, [] { WAIT(0); });
+    char path[MAX_PATH]; std::strcpy(path, baselinePath); std::strcpy(std::strrchr(path, '\\') + 1, "HomeSweetHome-beds.txt");
+    bool saved = bedSurvey.write(path, who == house::SharedAccess::Jason ? "Jason" : who == house::SharedAccess::Lucia ? "Lucia" : "someone else", p.x, p.y, p.z);
+    char message[160];
+    if (!saved) std::snprintf(message, sizeof(message), "Bed survey: could not write HomeSweetHome-beds.txt.");
+    else std::snprintf(message, sizeof(message), "Bed survey: %u sleep scene%s near you, written to HomeSweetHome-beds.txt.", n, n == 1 ? "" : "s");
+    tell(message); showNotification(message);
 }
 void stop() {
     house::HeadOut::suppress = false;
@@ -376,6 +403,19 @@ void run() {
         automatic = GetPrivateProfileIntA("house", "Automatic", 1, settings) != 0;
         diagnostics = GetPrivateProfileIntA("house", "Diagnostics", 0, settings) != 0;
         chapter1Activities = GetPrivateProfileIntA("HomeSweetHome", "EnableChapter1Activities", 0, settings) == 1;
+        // Lucia's sleep scene from another house's bed, and how far to move it from Jason's side.
+        house::SharedAccess::Borrow borrow; char text[32];
+        GetPrivateProfileStringA("LuciaBed", "Scene", "0x6e230321", text, sizeof(text), settings); borrow.scene = static_cast<std::uint32_t>(std::strtoul(text, nullptr, 0));
+        GetPrivateProfileStringA("LuciaBed", "Cast", "0", text, sizeof(text), settings); borrow.cast = static_cast<std::uint32_t>(std::strtoul(text, nullptr, 0));
+        GetPrivateProfileStringA("LuciaBed", "OffsetX", "0", text, sizeof(text), settings); borrow.dx = std::strtof(text, nullptr);
+        GetPrivateProfileStringA("LuciaBed", "OffsetY", "0", text, sizeof(text), settings); borrow.dy = std::strtof(text, nullptr);
+        GetPrivateProfileStringA("LuciaBed", "OffsetZ", "0", text, sizeof(text), settings); borrow.dz = std::strtof(text, nullptr);
+        borrow.copy = GetPrivateProfileIntA("LuciaBed", "Copy", 1, settings) != 0;
+        GetPrivateProfileStringA("LuciaBed", "Rule", "0x49a5f33c", text, sizeof(text), settings); borrow.rule = static_cast<std::uint32_t>(std::strtoul(text, nullptr, 0));
+        sharedAccess.borrow(borrow);
+        char line[200]; std::snprintf(line, sizeof(line), borrow.scene ? "HomeSweetHome: Lucia's bed: scene %08x, partner %08x, rule %08x, Copy=%d, moved %.2f %.2f %.2f." : "HomeSweetHome: Lucia's bed is off.",
+            borrow.scene, borrow.cast, borrow.rule, borrow.copy, borrow.dx, borrow.dy, borrow.dz);
+        logLine(line);
         if (!automatic) { automaticStart.cancel(); logLine("HomeSweetHome: automatic restoration is OFF; the house and safehouse script are left alone."); }
     }
     haveBaseline = loadBaseline();
@@ -397,6 +437,7 @@ void run() {
         bool captureNumber = key('6'), applyNumber = key('8'), stopNumber = key('0');
         bool captureFunction = key(VK_F6), applyFunction = key(VK_F8), stopFunction = key(VK_F11);
         bool captureKey = captureNumber || captureFunction, applyKey = applyNumber || applyFunction, stopKey = stopNumber || stopFunction;
+        bool surveyKey = key('7') | key(VK_F7);
         if (GetTickCount64() >= nextCommand) { stopKey = offCommand() || stopKey; nextCommand = GetTickCount64() + 500; }
         if (stopKey) {
 
@@ -446,6 +487,7 @@ void run() {
             target = houseHandle();
             inside = INTERIOR::GET_INTERIOR_FROM_ENTITY(player);
         }
+        if (surveyKey) surveyBeds(player);
         if (captureKey) {
             const char* result;
             if (enabled || loadingHouse) result = "Turn restoration off before capturing.";
