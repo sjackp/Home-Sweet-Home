@@ -1,6 +1,6 @@
 # Home Sweet Home
 
-[**Download**](https://github.com/sjackp/Home-Sweet-Home/releases/latest) · [Discord](https://discord.gg/H2VmPuv2kh) · [Fluxer](https://fluxer.gg/Z0qk4uIE)
+[**Download**](https://github.com/sjackp/Home-Sweet-Home/releases/latest) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/H2VmPuv2kh) · [Fluxer](https://fluxer.gg/Z0qk4uIE)
 
 Version 0.2.0 · [Changelog](CHANGELOG.md)
 
