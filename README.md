@@ -59,6 +59,10 @@ furniture. Keep your own if you made a custom capture.
 To uninstall, remove **HomeSweetHome.asi**. Leave ViceHook.dll if other mods
 use it. Removing the mod does not undo changes already saved by the game.
 
+## Getting help
+
+For questions, bug reports or ideas, join the community on [Discord](https://discord.gg/H2VmPuv2kh) or [Fluxer](https://fluxer.gg/Z0qk4uIE) and start a post in **#feedback**. Use one post per bug or idea.
+
 ## Credits
 
 ViceHook by Ethan Aldrich and the NativeDB contributors.
