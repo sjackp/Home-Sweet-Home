@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2
+## 0.3.0
 
 - Loads directly through the runner's native DLL loader.
 - Carries forward automatic Key Lento restoration, the included presets and the existing hotkeys.

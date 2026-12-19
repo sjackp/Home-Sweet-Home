@@ -2,7 +2,7 @@
 
 [**Download**](https://github.com/sjackp/Home-Sweet-Home/releases/latest) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/H2VmPuv2kh) · [Fluxer](https://fluxer.gg/Z0qk4uIE)
 
-Version 1.2 · [Changelog](CHANGELOG.md)
+Version 0.3.0 · [Changelog](CHANGELOG.md)
 
 Restore the Key Lento house, inside and out, so you can use it again after it
 burns down in the story. The mod turns on automatically when you load your save.
