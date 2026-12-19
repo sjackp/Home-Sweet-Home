@@ -2,8 +2,8 @@
 
 ## 0.3.0
 
-- Loads directly through the runner's native DLL loader.
-- Carries forward automatic Key Lento restoration, the included presets and the existing hotkeys.
+- Turn on **Native mods** in Vodka to use Home Sweet Home. No ViceHook or VISE needed.
+- The house still restores automatically after the fire.
 
 ## v0.2.0
 
