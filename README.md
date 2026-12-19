@@ -2,7 +2,7 @@
 
 [**Download**](https://github.com/sjackp/Home-Sweet-Home/releases/latest) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/H2VmPuv2kh) · [Fluxer](https://fluxer.gg/Z0qk4uIE)
 
-Version 0.2.0 · [Changelog](CHANGELOG.md)
+Version 1.2 · [Changelog](CHANGELOG.md)
 
 Restore the Key Lento house, inside and out, so you can use it again after it
 burns down in the story. The mod turns on automatically when you load your save.
@@ -11,19 +11,21 @@ burns down in the story. The mod turns on automatically when you load your save.
 
 ## Requirements
 
-Tested on Windows with GTA VI Xbox build **1.0.2.1** and **LarpCity 1.3.0
-(Community CNF-Larp)** through Americas Launcher. ViceHook 0.3.2 is included.
+Windows, GTA VI Xbox **1.0.2.1** (build `1794606036`) and a larp runner with a built-in native DLL mod loader. No separate ViceHook or VISE installation is required.
+
+Enable only one of the standalone Home Sweet Home and Brian's Marina builds per game session. Both use the same game timer hook.
 
 ## Install
 
-1. Close the game and extract the release ZIP.
-2. In Americas Launcher, go to **Mods → Larpcity (Community) → Open mods folder**.
-3. Drag **HomeSweetHome.asi**, **HomeSweetHome.early.ini** and **HomeSweetHome.ini** into that folder.
-4. Copy **ViceHook.dll** there too if you don't already have it.
-5. Launch the game normally and visit the house.
+1. Close the game and launcher. Back up your save and any custom Home Sweet Home INIs.
+2. Open your larp profile's mods folder. In Americas Launcher, select **Mods**, choose your larp profile, then select **Open mods folder**.
+3. If upgrading, move the old `HomeSweetHome.asi` outside the mods folder.
+4. Extract the ZIP and copy `HomeSweetHome.dll`, `HomeSweetHome.ini` and `HomeSweetHome.early.ini` directly into the mods folder. Keep your existing INIs if you customized them.
+5. Launch the game and visit Key Lento after the house fire in the story.
 
-The default folder is `%LOCALAPPDATA%\CNF-Larp-Community\mods`.
-Back up your save before using the mod.
+## Uninstall
+
+Close the game and launcher. Remove `HomeSweetHome.dll` from the mods folder. You can also remove `HomeSweetHome.ini`, `HomeSweetHome.early.ini` and `HomeSweetHome.log` after backing up any settings you want to keep. Use a backed-up save if you need to roll back changes already written by the game.
 
 ## Controls
 
@@ -52,20 +54,11 @@ Edit `HomeSweetHome.ini` with the game closed.
   Lucia's scripted taxi arrival. The existing **Head Out** guard still hides the
   option that crashed during later chapters.
 
-## Update or uninstall
-
-Close the game first. To update from v0.1.0, replace **HomeSweetHome.asi** and add
-**HomeSweetHome.ini**. Replace **HomeSweetHome.early.ini** too if you want the finished
-furniture. Keep your own if you made a custom capture.
-
-To uninstall, remove **HomeSweetHome.asi**. Leave ViceHook.dll if other mods
-use it. Removing the mod does not undo changes already saved by the game.
-
 ## Getting help
 
 For questions, bug reports or ideas, join the community on [Discord](https://discord.gg/H2VmPuv2kh) or [Fluxer](https://fluxer.gg/Z0qk4uIE) and start a post in **#feedback**. Use one post per bug or idea.
 
 ## Credits
 
-ViceHook by Ethan Aldrich and the NativeDB contributors.
+Includes adapted ViceHook SDK code and MinHook. Thanks to Ethan Aldrich, Tsuda Kageyu and the NativeDB contributors.
 [Licenses](THIRD_PARTY.md) · [Report a bug](https://github.com/sjackp/Home-Sweet-Home/issues)

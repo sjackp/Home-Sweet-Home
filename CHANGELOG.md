@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2
+
+- Loads directly through the runner's native DLL loader.
+- Carries forward automatic Key Lento restoration, the included presets and the existing hotkeys.
+
 ## v0.2.0
 
 - Jason and Lucia can both use the stash.

@@ -9,7 +9,7 @@ missions, story progress, character unlocks, or furniture-moving missions.
    automatic restoration off for that session.
 3. Set the renovations/furniture to the state you want, then enter the main
    house interior.
-4. Press Ctrl+Shift+F6 once. Check `ViceHook.log` for the capture result; the
+4. Press Ctrl+Shift+F6 once. Check `HomeSweetHome.log` for the capture result; the
    mod also shows a short message in game. A timestamped INI backup is made before
    a successful replacement.
 5. Load the later save and use normal automatic restoration. If you remain
