@@ -7,7 +7,9 @@
 #include <cstdint>
 #include "types.h"
 
-#ifdef VICEHOOK_BUILDING
+#if defined(HSH_STANDALONE)
+#define VH_API extern "C"
+#elif defined(VICEHOOK_BUILDING)
 #define VH_API extern "C" __declspec(dllexport)
 #else
 #define VH_API extern "C" __declspec(dllimport)

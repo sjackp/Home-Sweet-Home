@@ -1,4 +1,4 @@
-# Home Sweet Home 0.3.0
+# Home Sweet Home 0.4.0
 
 [**Download**](https://github.com/sjackp/Home-Sweet-Home/releases/latest) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/H2VmPuv2kh) · [Fluxer](https://fluxer.gg/Z0qk4uIE)
 
@@ -6,7 +6,7 @@ Get your Key Lento house back after the fire. The house restores itself when you
 
 Works with GTA VI Xbox **1.0.2.1** on Windows. No ViceHook or VISE needed.
 
-**Enable only one of Home Sweet Home and Brian’s Marina at a time.**
+Compatible with Brian’s Boatworks & Marina 1.2.2 on Vodka.
 
 ## Install
 
@@ -21,8 +21,7 @@ Close the game and remove `HomeSweetHome.dll` from the mods folder. You can also
 
 ## What’s new
 
-- Turn on **Native mods** in Vodka to use Home Sweet Home. No ViceHook or VISE needed.
-- The house still restores automatically after the fire.
+Fixed compatibility with Brian’s Boatworks & Marina 1.2.2. Key Lento restores after the fire with both mods enabled, and Marina’s phone app still opens. Tested on Vodka.
 
 ## Controls
 

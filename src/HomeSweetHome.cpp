@@ -12,6 +12,9 @@
 #include "lockup_door.h"
 #include "partner_routine.h"
 #include "head_out.h"
+#ifdef HSH_STANDALONE
+#include "standalone.h"
+#endif
 
 namespace {
 constexpr unsigned kBuild = 1794606036;
@@ -450,8 +453,11 @@ void run() {
             const char* result;
             if (enabled || loadingHouse) result = "Turn restoration off before capturing.";
             else if (!ready(target) || inside != target) result = "Enter the Key Lento house before capturing.";
-            else { haveBaseline = saveBaseline(target); result = haveBaseline && haveExterior ? "House interior and exterior captured." : "House capture failed; check ViceHook.log."; }
-            tell(result); showNotification(result);
+            else { haveBaseline = saveBaseline(target); result = haveBaseline && haveExterior ? "House interior and exterior captured." : "House capture failed; check the mod log."; }
+            tell(result);
+#ifndef HSH_STANDALONE
+            showNotification(result);
+#endif
         }
         if (applyKey) {
 
@@ -480,7 +486,7 @@ void run() {
                 describeOwners("Key Lento restored", ownerBackend);
                 if (ownership == house::OwnerResult::Enabled) tell("House restored; Jason/Lucia interaction ownership enabled. Test the bed.");
                 else if (ownership == house::OwnerResult::AlreadyOwned) tell("House restored; existing ownership left unchanged.");
-                else tell("House restored; interaction ownership unavailable. Check ViceHook.log.");
+                else tell("House restored; interaction ownership unavailable. Check the mod log.");
             } else if (now >= loadDeadline) {
                 bool groupActive = mapGroupActive(kHouseMapGroup);
                 char message[160];
@@ -507,11 +513,18 @@ void run() {
 }
 BOOL APIENTRY DllMain(HMODULE self, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
-        module = self; DisableThreadLibraryCalls(self); scriptRegister(self, run);
+        module = self; DisableThreadLibraryCalls(self);
+#ifdef HSH_STANDALONE
+        return standalone::start(self, run);
+#else
+        scriptRegister(self, run);
+#endif
     }
+#ifndef HSH_STANDALONE
     if (reason == DLL_PROCESS_DETACH) {
         house::HeadOut::remove(); partnerRoutine.restore(); sharedAccess.restore();
         scriptUnregister(self);
     }
+#endif
     return TRUE;
 }

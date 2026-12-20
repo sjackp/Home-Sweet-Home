@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- Fixed compatibility with Brian’s Boatworks & Marina 1.2.2. Key Lento restores after the fire with both mods enabled, and Marina’s phone app still opens. Tested on Vodka.
+
 ## 0.3.0
 
 - Turn on **Native mods** in Vodka to use Home Sweet Home. No ViceHook or VISE needed.
