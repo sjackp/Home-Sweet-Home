@@ -8,6 +8,8 @@ Works with GTA VI Xbox **1.0.2.1** on Windows. No ViceHook or VISE needed.
 
 Compatible with Brian’s Boatworks & Marina 1.2.2 on Vodka.
 
+Versions up to 0.4.0 are open source under the MIT license. The source of later versions won't be public.
+
 ## Install
 
 1. In Vodka, turn on **Native mods** and click **Open folder** next to **Mods folder**. Close the game if it’s running.
