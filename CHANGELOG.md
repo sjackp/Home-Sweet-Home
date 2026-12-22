@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1
+
+- Fixed Key Lento sometimes staying burned when other mods were installed too. It can now start alongside Checking Out, Glove Compartment and Too Much Baggage. Tested on Vodka 0.9.0, larp-more-better 0.8.1 and LarpCity v1.4-rc.2.
+- The off shortcut is now Ctrl+Shift+F12, and the old number shortcuts are gone. Ctrl+Shift+0 and 8 clashed with Brian’s Boatworks & Marina.
+- Home Sweet Home is closed source from this version on. Versions up to 0.4.0 stay open source under the MIT license.
+- To update from 0.4.0, close the game and replace `HomeSweetHome.dll`.
+- **Before you remove it:** Don’t just delete the mod. Load your save, press **Ctrl+Shift+F12**, save, close the game, then delete `HomeSweetHome.dll`. If you skip this, the safehouse icon may stay on your map.
+
 ## 0.4.0
 
 - Fixed compatibility with Brian’s Boatworks & Marina 1.2.2. Key Lento restores after the fire with both mods enabled, and Marina’s phone app still opens. Tested on Vodka.

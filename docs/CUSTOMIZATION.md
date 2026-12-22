@@ -5,7 +5,7 @@ capture records the current visual entity sets; it does not reset renovation
 missions, story progress, character unlocks, or furniture-moving missions.
 
 1. Back up your saves and `HomeSweetHome.early.ini`.
-2. Load an early save where the house is intact. Press Ctrl+Shift+F11 to turn
+2. Load an early save where the house is intact. Press Ctrl+Shift+F12 to turn
    automatic restoration off for that session.
 3. Set the renovations/furniture to the state you want, then enter the main
    house interior.
