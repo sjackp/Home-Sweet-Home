@@ -1,6 +1,6 @@
 # Home Sweet Home 0.4.1
 
-[**Download**](https://github.com/sjackp/Home-Sweet-Home/releases/latest) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/H2VmPuv2kh) · [Fluxer](https://fluxer.gg/Z0qk4uIE)
+[**Download**](https://github.com/sjackp/Home-Sweet-Home/releases/latest) · [Install](#install) · [Getting help](#getting-help) · [Discord](https://discord.gg/uFNfZY4MCX) · [Fluxer](https://fluxer.gg/YsZkVK3l)
 
 Get your Key Lento house back after the fire. The house restores itself when you load your save.
 
@@ -8,7 +8,7 @@ Works with GTA VI Xbox **1.0.2.1** on Windows. No ViceHook or VISE needed.
 
 Works alongside Brian’s Boatworks & Marina 1.2.3.
 
-Versions up to 0.4.0 are open source under the MIT license. Later versions are all rights reserved, and their source won’t be public. If you’re a modder and want to use something from a later version, ask me on [Discord](https://discord.gg/H2VmPuv2kh). I’m usually happy to help if you credit and link the mod.
+Versions up to 0.4.0 are open source under the MIT license. Later versions are all rights reserved, and their source won’t be public. If you’re a modder and want to use something from a later version, ask me on [Discord](https://discord.gg/uFNfZY4MCX). I’m usually happy to help if you credit and link the mod.
 
 > [!WARNING]
 > **Don’t just delete this mod.** Turn it off in the game, save, close the game, then delete it. If you skip this, the safehouse icon may stay on your map. [How to remove it](#uninstall)
@@ -59,7 +59,7 @@ Close the game before editing `HomeSweetHome.ini`.
 
 ## Getting help
 
-For questions, bug reports or ideas, join the community on [Discord](https://discord.gg/H2VmPuv2kh) or [Fluxer](https://fluxer.gg/Z0qk4uIE) and start a post in **#feedback**. Use one post per bug or idea.
+For questions, bug reports or ideas, join the community on [Discord](https://discord.gg/uFNfZY4MCX) or [Fluxer](https://fluxer.gg/YsZkVK3l) and start a post in **#feedback**. Use one post per bug or idea.
 
 ## Credits
 
