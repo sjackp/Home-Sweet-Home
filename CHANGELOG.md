@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2
+
+- Fixed the mod not starting on larp-more-better 0.9.
+- To update from 0.4.1, close the game and replace `HomeSweetHome.dll`.
+
 ## 0.4.1
 
 - Fixed Key Lento sometimes staying burned when other mods were installed too. It can now start alongside Checking Out, Glove Compartment and Too Much Baggage. Tested on Vodka 0.9.0, larp-more-better 0.8.1 and LarpCity v1.4-rc.2.
